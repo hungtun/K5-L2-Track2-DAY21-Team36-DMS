@@ -19,37 +19,37 @@ A,A7,g01-c1r,,,,,,,68483fe04394
 A,A8,g01-c1r,,,,,,,68483fe04394
 A,A1,g01-c2,all,pass,,"480 frames (472 visible, 8 outside); 0 SCHEMA_ENUM/MISSING_FIELD",A,2026-12-07,68483fe04394
 A,A2,g01-c2,all,pass,,"eye open=462, half=6, closed=4; 0 EYE_AGGREGATE_MISMATCH",A,2026-12-07,68483fe04394
-A,A3,g01-c2,all,pass,,"8 outside frames handled via track outside; no guessing under occlusion",A,2026-12-07,68483fe04394
-A,A4,g01-c2,all,pass,,"modality recorded honestly as simulated_gray in clips.csv (not NIR)",A,2026-12-07,68483fe04394
-A,A5,g01-c2,all,pass,,"0 UNKNOWN_NO_REASON and 0 REVIEW_FLAG across 472 visible frames",A,2026-12-07,68483fe04394
+A,A3,g01-c2,all,pass,,8 outside frames handled via track outside; no guessing under occlusion,A,2026-12-07,68483fe04394
+A,A4,g01-c2,all,pass,,modality recorded honestly as simulated_gray in clips.csv (not NIR),A,2026-12-07,68483fe04394
+A,A5,g01-c2,all,pass,,0 UNKNOWN_NO_REASON and 0 REVIEW_FLAG across 472 visible frames,A,2026-12-07,68483fe04394
 A,A6,g01-c2,f00057;f00179;f00274,pass,,"3 synthetic anchors x 50 pts (150 visible), group_id=1, face_uid=g01-c2-drv",A,2026-12-07,68483fe04394
-A,A7,g01-c2,f00057;f00179;f00274,pass,,"0 INVALID_COORD/OUT_OF_FRAME_VISIBLE; 50 pts properly placed on face",A,2026-12-07,68483fe04394
+A,A7,g01-c2,f00057;f00179;f00274,pass,,0 INVALID_COORD/OUT_OF_FRAME_VISIBLE; 50 pts properly placed on face,A,2026-12-07,68483fe04394
 A,A8,g01-c2,all,pass,,"role=driver, driver_id=drv-g01; 0 MISSING_DRIVER/NO_PERMISSION",A,2026-12-07,68483fe04394
-B,B1,g01-c2,all,pass,,"0 EVENT_RANGE; all frames within 0..479",A,2026-12-07,68483fe04394
-B,B2,g01-c2,all,pass,,"0 EVENT_DURATION; gaze=phone run 29f (<30f) -> phone_event=false per 1.0s rule",A,2026-12-07,68483fe04394
-B,B3,g01-c2,all,pass,,"0 confirmed events; short blink (4f) and gaze=phone (29f) below threshold",A,2026-12-07,68483fe04394
-B,B4,g01-c2,all,pass,,"0 EVENT_STATE_CONFLICT; no missed or extra qualifying events",A,2026-12-07,68483fe04394
-B,B5,g01-c2,all,pass,,"0 EVENT_OVERLAP; export saved cleanly with 480 frames",A,2026-12-07,68483fe04394
-B,B6,g01-c2,all,pass,,"8 outside frames set event=unknown via normalizer; no event bridged across outside",A,2026-12-07,68483fe04394
-B,B7,g01-c2,all,pass,,"normalize+check 0 blocker/0 error on day21-g01-state-g01-c2.zip",A,2026-12-07,68483fe04394
+B,B1,g01-c2,all,pass,,0 EVENT_RANGE; all frames within 0..479,A,2026-12-07,68483fe04394
+B,B2,g01-c2,all,pass,,0 EVENT_DURATION; gaze=phone run 29f (<30f) -> phone_event=false per 1.0s rule,A,2026-12-07,68483fe04394
+B,B3,g01-c2,all,pass,,0 confirmed events; short blink (4f) and gaze=phone (29f) below threshold,A,2026-12-07,68483fe04394
+B,B4,g01-c2,all,pass,,0 EVENT_STATE_CONFLICT; no missed or extra qualifying events,A,2026-12-07,68483fe04394
+B,B5,g01-c2,all,pass,,0 EVENT_OVERLAP; export saved cleanly with 480 frames,A,2026-12-07,68483fe04394
+B,B6,g01-c2,all,pass,,8 outside frames set event=unknown via normalizer; no event bridged across outside,A,2026-12-07,68483fe04394
+B,B7,g01-c2,all,pass,,normalize+check 0 blocker/0 error on day21-g01-state-g01-c2.zip,A,2026-12-07,68483fe04394
 A,A6,g01-c2r,g01-c2r_lapa_9241149237_0.jpg,pass,VISIBILITY_MIN-b4e10728cc;VISIBILITY_MIN-0fcbe79f1a,"50 pts (34 visible, 16 occluded sunglasses) in group 1; VISIBILITY_MIN reviewed as false_positive per guideline 4.4",A,2026-12-07,68483fe04394
-A,A7,g01-c2r,g01-c2r_lapa_9241149237_0.jpg,pass,,"0 INVALID_COORD/OUT_OF_FRAME_VISIBLE; occluded eye pts estimated under sunglasses",A,2026-12-07,68483fe04394
+A,A7,g01-c2r,g01-c2r_lapa_9241149237_0.jpg,pass,,0 INVALID_COORD/OUT_OF_FRAME_VISIBLE; occluded eye pts estimated under sunglasses,A,2026-12-07,68483fe04394
 A,A8,g01-c2r,g01-c2r_lapa_9241149237_0.jpg,pass,,"role=driver, face_uid=g01-c2r-drv; LaPa attribution respected, no image committed",A,2026-12-07,68483fe04394
-A,A1,g01-c3,,,,,,,68483fe04394
-A,A2,g01-c3,,,,,,,68483fe04394
-A,A3,g01-c3,,,,,,,68483fe04394
-A,A4,g01-c3,,,,,,,68483fe04394
-A,A5,g01-c3,,,,,,,68483fe04394
-A,A6,g01-c3,,,,,,,68483fe04394
-A,A7,g01-c3,,,,,,,68483fe04394
-A,A8,g01-c3,,,,,,,68483fe04394
-B,B1,g01-c3,,,,,,,68483fe04394
-B,B2,g01-c3,,,,,,,68483fe04394
-B,B3,g01-c3,,,,,,,68483fe04394
-B,B4,g01-c3,,,,,,,68483fe04394
-B,B5,g01-c3,,,,,,,68483fe04394
-B,B6,g01-c3,,,,,,,68483fe04394
-B,B7,g01-c3,,,,,,,68483fe04394
-A,A6,g01-c3r,,,,,,,68483fe04394
-A,A7,g01-c3r,,,,,,,68483fe04394
-A,A8,g01-c3r,,,,,,,68483fe04394
+A,A1,g01-c3,all,pass,,"480/480 frames enum hop le, 0 SCHEMA_ENUM, 0 MISSING_FIELD",B,2026-12-07,68483fe04394
+A,A2,g01-c3,all,pass,,"Nguong mat dung: f14/f30..32 half, f15..29 closed (15f), f164..177/f217..246 occluded; 0 EYE_AGGREGATE_MISMATCH",B,2026-12-07,68483fe04394
+A,A3,g01-c3,all,pass,,"Khong doan mo khi che khuat/blur: mask f70..99 & f349..381, blur f127..135, hand f164..177, sunglasses f217..246",B,2026-12-07,68483fe04394
+A,A4,g01-c3,all,pass,,Modality ghi trung thuc synthetic_rgb trong clips.csv (khong gan nham NIR),B,2026-12-07,68483fe04394
+A,A5,g01-c3,all,pass,,"Dat du review_reason (occlusion/blur) + can_review=true tai moi doan unknown/occluded; 0 UNKNOWN_NO_REASON, 0 REVIEW_FLAG",B,2026-12-07,68483fe04394
+A,A6,g01-c3,all,review_ok,VISIBILITY_MIN-bac52473f4,3 anh tong hop du 1 face + 7 cum/50 ID cung group_id=1; f00170 mattrai tay che giu occluded (hand) uoc luong doi xung -> false_positive,B,2026-12-07,68483fe04394
+A,A7,g01-c3,all,pass,,"0 INVALID_COORD, 0 OUT_OF_FRAME_VISIBLE, 0 canh tu cat; f00095 mask outside, f00170 hand occluded, f00217 sunglasses outside",B,2026-12-07,68483fe04394
+A,A8,g01-c3,all,pass,,"driver_id=drv-g01, face_uid=g01-c3-drv, license_id=CC0-synthetic, permission_ref=perm-synth-0001",B,2026-12-07,68483fe04394
+B,B1,g01-c3,all,pass,,"1 event yawn (f282..311) nam trong 0..479, 0 EVENT_RANGE",B,2026-12-07,68483fe04394
+B,B2,g01-c3,all,pass,,yawn f282..311 = 30f (1.000s >= 1s) confirmed; eyes_closed f15..29 = 15f (0.500s < 16f) giu false; 0 EVENT_DURATION,B,2026-12-07,68483fe04394
+B,B3,g01-c3,all,pass,,"Bien yawn_event=true tai f282 va false tai f312 (end+1), khop 0 frame lech voi video g01-c3.mp4",B,2026-12-07,68483fe04394
+B,B4,g01-c3,all,pass,,"0 EVENT_STATE_CONFLICT, khong sot/thua event, khong noi event qua doan occlusion/blur",B,2026-12-07,68483fe04394
+B,B5,g01-c3,all,pass,,"0 EVENT_OVERLAP, da Save va export sach 0 PII, 0 media",B,2026-12-07,68483fe04394
+B,B6,g01-c3,all,pass,,14 doan unknown.csv xu ly dung event=unknown trong vung occlusion/blur; 0 EVENT_UNKNOWN,B,2026-12-07,68483fe04394
+B,B7,g01-c3,all,pass,,"Tai lap sach tu exports/after/day21-g01-{state,landmark}-g01-c3.zip, guideline dms-lab-v1.1, 0 blocker / 0 error",B,2026-12-07,68483fe04394
+A,A6,g01-c3r,all,pass,,"g01-c3r_lapa_3499930831_0.jpg du 1 face + 7 cum/50 ID visible cung group_id=1, 0 flag",B,2026-12-07,68483fe04394
+A,A7,g01-c3r,all,pass,,"Box [174.3,139.08,503.79,557.66] bao dung mat muc tieu gan tam (343,394), 50/50 diem trong khung 718x695, 0 canh tu cat",B,2026-12-07,68483fe04394
+A,A8,g01-c3r,all,pass,,"role=driver, face_uid=g01-c3r-drv, LaPa-non-commercial-teaching (lapa-licence-teaching), 0 anh trong ZIP",B,2026-12-07,68483fe04394
