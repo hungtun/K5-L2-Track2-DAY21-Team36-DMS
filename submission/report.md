@@ -83,3 +83,13 @@ giống hệt; các ca khác biệt tập trung ở 2 đoạn `g01-c1` và đư�
 - Schema `dms-lab-v1.1` vẫn là đề xuất chờ duyệt chính thức.
 - Minh bạch: nhóm có dùng coding agent hỗ trợ viết script tiện ích; mọi kết quả định lượng
   đều được tái lập bằng `dms_lab` CLI và kiểm chứng trên CVAT.
+
+## 6. Kết luận
+
+Nhóm đã hoàn thành trọn pipeline DMS: gán nhãn độc lập 2 replica cho `c1` cho thấy
+annotator hiểu guideline giống nhau (IAA 100% trên states/events/landmarks sau phân xử),
+vòng QC trước/sau loại bỏ toàn bộ lỗi đã xác nhận (221 → 0) và đưa quyết định **Release**
+có cơ sở định lượng theo từng tầng. Các ca khó nhất (mắt bất đối xứng, sự kiện biên clip,
+ảnh bị che) đều được xử lý bằng `unknown`/`pending` + `review_reason` thay vì đoán mò —
+đúng tinh thần Data-Centric AI: chất lượng nhãn đến từ quy trình kiểm soát, không từ
+độ chính xác của một cá nhân.
