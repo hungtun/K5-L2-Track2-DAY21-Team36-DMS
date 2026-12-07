@@ -46,7 +46,8 @@ python -m dms_lab qc --input submission/qc/qc_input_after.yaml --before submissi
 Xem `SUBMISSION.md` ở gốc repo. Thư mục `submission/` gồm:
 
 - `manifest/` — `clips.csv`, `frame_map.csv` từ gói nhóm
-- `exports/before|after|overlap/` — ZIP annotations-only theo task (14 ZIP)
+- `exports/before|after|overlap/` — ZIP annotations-only theo task (14 ZIP);
+  `overlap/` chứa 2 ZIP replica độc lập `-r2` của `g01-c1` do annotator D gán riêng
 - `normalized/` — đầu ra của `normalize` trên `exports/after`
 - `qc/` — `issues.csv` + `report.html` + `summary.json` (before/after), `review_log.csv`,
   `agreement.json`, `qc_form.csv`, `qc_input_*.yaml`, `qc_summary.json`
