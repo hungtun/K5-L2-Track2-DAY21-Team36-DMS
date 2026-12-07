@@ -1,0 +1,57 @@
+{
+  "note": "Automatic flags are review requests, not confirmed label errors. Confirmed errors require reviewer decisions.",
+  "meta": {
+    "rules": [
+      "X_GEOM_EDGE_CROSSING",
+      "X_GEOM_INNER_OUTSIDE_OUTER",
+      "X_GEOM_ORDER_REVERSAL"
+    ],
+    "guideline_version": "dms-lab-v1.1",
+    "annotation_version": "2fcef72ff675,339aa1ef4423,6e0171cb6a2d,932768e24ac7,b8c850c15487,c18988eaaef2",
+    "by_modality": {
+      "synthetic_rgb": 2
+    },
+    "by_scenario": {
+      "fatigue": 2
+    },
+    "by_annotator": "n/a (set annotator_id in assignments.csv)"
+  },
+  "units_checked": {
+    "clips": 3,
+    "state_frames": 1440,
+    "state_frames_visible": 1432,
+    "state_frames_unknown_any": 47,
+    "events": 4,
+    "events_confirmed": 3,
+    "events_pending": 1,
+    "landmark_images": 12,
+    "landmark_faces": 12,
+    "landmark_points": 600
+  },
+  "flags_total": 2,
+  "by_severity": {
+    "blocker": 0,
+    "error": 2,
+    "review": 0
+  },
+  "by_rule": {
+    "X_GEOM_EDGE_CROSSING": 2
+  },
+  "by_rule_severity": {
+    "X_GEOM_EDGE_CROSSING": {
+      "error": 2
+    }
+  },
+  "by_clip": {
+    "g01-c1": 2
+  },
+  "by_modality": {
+    "synthetic_rgb": 2
+  },
+  "by_scenario": {
+    "fatigue": 2
+  },
+  "confirmed_errors": 0,
+  "blockers": 0,
+  "accuracy": "not_evaluated"
+}

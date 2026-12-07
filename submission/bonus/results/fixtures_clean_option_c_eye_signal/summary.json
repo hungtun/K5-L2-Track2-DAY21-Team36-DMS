@@ -1,0 +1,43 @@
+{
+  "note": "Automatic flags are review requests, not confirmed label errors. Confirmed errors require reviewer decisions.",
+  "meta": {
+    "rules": [
+      "X_EYE_EAR_ASYMMETRY",
+      "X_EYE_EAR_INVALID",
+      "X_EYE_EAR_STATE_CONFLICT",
+      "X_EYE_PERCLOS_EVENT_MISMATCH",
+      "X_EYE_PERCLOS_LOW_COVERAGE"
+    ],
+    "guideline_version": "dms-lab-v1.1",
+    "annotation_version": "d0360fedf9d2,e9f33f84d268",
+    "by_modality": {},
+    "by_scenario": {},
+    "by_annotator": "n/a (set annotator_id in assignments.csv)"
+  },
+  "units_checked": {
+    "clips": 1,
+    "state_frames": 120,
+    "state_frames_visible": 110,
+    "state_frames_unknown_any": 0,
+    "events": 1,
+    "events_confirmed": 1,
+    "events_pending": 0,
+    "landmark_images": 2,
+    "landmark_faces": 2,
+    "landmark_points": 100
+  },
+  "flags_total": 0,
+  "by_severity": {
+    "blocker": 0,
+    "error": 0,
+    "review": 0
+  },
+  "by_rule": {},
+  "by_rule_severity": {},
+  "by_clip": {},
+  "by_modality": {},
+  "by_scenario": {},
+  "confirmed_errors": 0,
+  "blockers": 0,
+  "accuracy": "not_evaluated"
+}

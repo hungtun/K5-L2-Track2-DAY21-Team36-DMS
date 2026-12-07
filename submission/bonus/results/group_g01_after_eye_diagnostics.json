@@ -1,0 +1,159 @@
+{
+  "perclos_proxy_by_clip": {
+    "g01-c1": {
+      "total_frames": 480,
+      "valid_frames": 472,
+      "closed_frames": 47,
+      "coverage": 0.9833,
+      "perclos_proxy": 0.0996,
+      "status": "ok_proxy",
+      "duration_s": 16.0,
+      "is_short_window": true,
+      "note": "Short-window proxy (16.0s < 60s): do NOT interpret as standard 60 s PERCLOS / Euro NCAP drowsiness metric."
+    },
+    "g01-c2": {
+      "total_frames": 480,
+      "valid_frames": 472,
+      "closed_frames": 4,
+      "coverage": 0.9833,
+      "perclos_proxy": 0.0085,
+      "status": "ok_proxy",
+      "duration_s": 16.0,
+      "is_short_window": true,
+      "note": "Short-window proxy (16.0s < 60s): do NOT interpret as standard 60 s PERCLOS / Euro NCAP drowsiness metric."
+    },
+    "g01-c3": {
+      "total_frames": 480,
+      "valid_frames": 427,
+      "closed_frames": 15,
+      "coverage": 0.8896,
+      "perclos_proxy": 0.0351,
+      "status": "ok_proxy",
+      "duration_s": 16.0,
+      "is_short_window": true,
+      "note": "Short-window proxy (16.0s < 60s): do NOT interpret as standard 60 s PERCLOS / Euro NCAP drowsiness metric."
+    }
+  },
+  "ear_by_face": [
+    {
+      "clip_id": "g01-c1",
+      "source_frame": 143,
+      "image_name": "g01-c1_f00143.png",
+      "group_id": "2",
+      "ear_left": 0.0039,
+      "ear_left_reason": "ok",
+      "ear_right": 0.1843,
+      "ear_right_reason": "ok"
+    },
+    {
+      "clip_id": "g01-c1",
+      "source_frame": 24,
+      "image_name": "g01-c1_f00024.png",
+      "group_id": "1",
+      "ear_left": 0.0021,
+      "ear_left_reason": "ok",
+      "ear_right": 0.0002,
+      "ear_right_reason": "ok"
+    },
+    {
+      "clip_id": "g01-c1",
+      "source_frame": 292,
+      "image_name": "g01-c1_f00292.png",
+      "group_id": "3",
+      "ear_left": 0.0021,
+      "ear_left_reason": "ok",
+      "ear_right": 0.0002,
+      "ear_right_reason": "ok"
+    },
+    {
+      "clip_id": "g01-c1r",
+      "source_frame": 0,
+      "image_name": "g01-c1r_lapa_3955689260_0.jpg",
+      "group_id": "4",
+      "ear_left": 0.1354,
+      "ear_left_reason": "ok",
+      "ear_right": null,
+      "ear_right_reason": "non_visible:p22=occluded"
+    },
+    {
+      "clip_id": "g01-c2",
+      "source_frame": 179,
+      "image_name": "g01-c2_f00179.png",
+      "group_id": "1",
+      "ear_left": 0.3647,
+      "ear_left_reason": "ok",
+      "ear_right": 0.375,
+      "ear_right_reason": "ok"
+    },
+    {
+      "clip_id": "g01-c2",
+      "source_frame": 274,
+      "image_name": "g01-c2_f00274.png",
+      "group_id": "1",
+      "ear_left": 0.2474,
+      "ear_left_reason": "ok",
+      "ear_right": 0.2526,
+      "ear_right_reason": "ok"
+    },
+    {
+      "clip_id": "g01-c2",
+      "source_frame": 57,
+      "image_name": "g01-c2_f00057.png",
+      "group_id": "1",
+      "ear_left": 0.2474,
+      "ear_left_reason": "ok",
+      "ear_right": 0.2526,
+      "ear_right_reason": "ok"
+    },
+    {
+      "clip_id": "g01-c2r",
+      "source_frame": 0,
+      "image_name": "g01-c2r_lapa_9241149237_0.jpg",
+      "group_id": "1",
+      "ear_left": null,
+      "ear_left_reason": "non_visible:p14=occluded",
+      "ear_right": null,
+      "ear_right_reason": "non_visible:p22=occluded"
+    },
+    {
+      "clip_id": "g01-c3",
+      "source_frame": 170,
+      "image_name": "g01-c3_f00170.png",
+      "group_id": "1",
+      "ear_left": null,
+      "ear_left_reason": "non_visible:p14=occluded",
+      "ear_right": 0.2889,
+      "ear_right_reason": "ok"
+    },
+    {
+      "clip_id": "g01-c3",
+      "source_frame": 217,
+      "image_name": "g01-c3_f00217.png",
+      "group_id": "1",
+      "ear_left": null,
+      "ear_left_reason": "non_visible:p14=outside",
+      "ear_right": null,
+      "ear_right_reason": "non_visible:p22=outside"
+    },
+    {
+      "clip_id": "g01-c3",
+      "source_frame": 95,
+      "image_name": "g01-c3_f00095.png",
+      "group_id": "1",
+      "ear_left": 0.2889,
+      "ear_left_reason": "ok",
+      "ear_right": 0.2889,
+      "ear_right_reason": "ok"
+    },
+    {
+      "clip_id": "g01-c3r",
+      "source_frame": 0,
+      "image_name": "g01-c3r_lapa_3499930831_0.jpg",
+      "group_id": "1",
+      "ear_left": 0.2485,
+      "ear_left_reason": "ok",
+      "ear_right": 0.2545,
+      "ear_right_reason": "ok"
+    }
+  ]
+}

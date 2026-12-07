@@ -1,0 +1,818 @@
+{
+  "note": "Offline controlled benchmark & public/demo fixture runs only. No gold from group day21-g01 is used; run on submission/normalized/ once team annotation completes.",
+  "option_a_geometry": {
+    "proposed_scale_normalized": {
+      "n_cases": 28,
+      "n_positive": 14,
+      "n_negative": 14,
+      "tp": 13,
+      "fp": 1,
+      "fn": 1,
+      "tn": 13,
+      "precision": 0.9286,
+      "recall": 0.9286,
+      "f1": 0.9286,
+      "runtime_ms": 5.942,
+      "fp_cases": [
+        {
+          "case_id": "GA-V14",
+          "category": "hard_negative",
+          "description": "Hard negative: thin curved pout (0.0206*S chord discretization)",
+          "rules": [
+            "X_GEOM_INNER_OUTSIDE_OUTER"
+          ]
+        }
+      ],
+      "fn_cases": [
+        {
+          "case_id": "GA-D14",
+          "category": "hard_positive",
+          "description": "Hard positive: subtle 0.011*S (1.4px) inner-lip overshoot inside tolerance"
+        }
+      ]
+    },
+    "naive_fixed_pixel_baseline": {
+      "n_cases": 28,
+      "n_positive": 14,
+      "n_negative": 14,
+      "tp": 14,
+      "fp": 12,
+      "fn": 0,
+      "tn": 2,
+      "precision": 0.5385,
+      "recall": 1.0,
+      "f1": 0.7,
+      "runtime_ms": 1.881,
+      "fp_cases": [
+        {
+          "case_id": "GA-V01",
+          "category": "valid_frontal",
+          "description": "Reference frontal open face (1.0x)",
+          "rules": [
+            "NAIVE_CROSS:moitrong"
+          ]
+        },
+        {
+          "case_id": "GA-V02",
+          "category": "valid_closed_eye",
+          "description": "T06: closed eyes (exact horizontal collinear collapse)",
+          "rules": [
+            "NAIVE_CROSS:mattrai",
+            "NAIVE_CROSS:matphai",
+            "NAIVE_CROSS:moitrong"
+          ]
+        },
+        {
+          "case_id": "GA-V03",
+          "category": "valid_closed_eye",
+          "description": "T06: closed eyes (curved arch, coincident vertices)",
+          "rules": [
+            "NAIVE_CROSS:mattrai",
+            "NAIVE_CROSS:matphai",
+            "NAIVE_CROSS:moitrong"
+          ]
+        },
+        {
+          "case_id": "GA-V04",
+          "category": "valid_closed_eye",
+          "description": "T06: closed eye with tiny 1e-4 px XML rounding noise",
+          "rules": [
+            "NAIVE_CROSS:mattrai",
+            "NAIVE_CROSS:moitrong"
+          ]
+        },
+        {
+          "case_id": "GA-V05",
+          "category": "valid_closed_lip",
+          "description": "T06: tightly flat closed outer & inner lips (all collinear)",
+          "rules": [
+            "NAIVE_CROSS:moingoai",
+            "NAIVE_CROSS:moitrong"
+          ]
+        },
+        {
+          "case_id": "GA-V07",
+          "category": "valid_scale",
+          "description": "Thin lip touching outer boundary (0.35x scale, 0.0095*S)",
+          "rules": [
+            "NAIVE_CROSS:moitrong"
+          ]
+        },
+        {
+          "case_id": "GA-V08",
+          "category": "valid_scale",
+          "description": "Thin lip touching outer boundary (1.0x scale, 0.0095*S)",
+          "rules": [
+            "NAIVE_CROSS:moitrong"
+          ]
+        },
+        {
+          "case_id": "GA-V09",
+          "category": "valid_scale",
+          "description": "Thin lip touching outer boundary (2.8x scale, 0.0095*S)",
+          "rules": [
+            "NAIVE_CROSS:moitrong"
+          ]
+        },
+        {
+          "case_id": "GA-V10",
+          "category": "valid_scale",
+          "description": "Tiny distant face (0.35x, IOD=44.1px)",
+          "rules": [
+            "NAIVE_CROSS:moitrong"
+          ]
+        },
+        {
+          "case_id": "GA-V11",
+          "category": "valid_scale",
+          "description": "Large 4K close-up face (2.8x, IOD=352.8px)",
+          "rules": [
+            "NAIVE_CROSS:moitrong"
+          ]
+        },
+        {
+          "case_id": "GA-V12",
+          "category": "valid_rotation",
+          "description": "Head roll +20 deg (rotation invariance)",
+          "rules": [
+            "NAIVE_CROSS:moitrong"
+          ]
+        },
+        {
+          "case_id": "GA-V14",
+          "category": "hard_negative",
+          "description": "Hard negative: thin curved pout (0.0206*S chord discretization)",
+          "rules": [
+            "NAIVE_CROSS:moitrong"
+          ]
+        }
+      ],
+      "fn_cases": []
+    },
+    "margin_sensitivity_sweep": [
+      {
+        "inner_margin_ratio": 0.005,
+        "tp": 14,
+        "fp": 4,
+        "fn": 0,
+        "tn": 10,
+        "precision": 0.7778,
+        "recall": 1.0,
+        "f1": 0.875
+      },
+      {
+        "inner_margin_ratio": 0.01,
+        "tp": 14,
+        "fp": 1,
+        "fn": 0,
+        "tn": 13,
+        "precision": 0.9333,
+        "recall": 1.0,
+        "f1": 0.9655
+      },
+      {
+        "inner_margin_ratio": 0.015,
+        "tp": 13,
+        "fp": 1,
+        "fn": 1,
+        "tn": 13,
+        "precision": 0.9286,
+        "recall": 0.9286,
+        "f1": 0.9286
+      },
+      {
+        "inner_margin_ratio": 0.025,
+        "tp": 13,
+        "fp": 0,
+        "fn": 1,
+        "tn": 14,
+        "precision": 1.0,
+        "recall": 0.9286,
+        "f1": 0.963
+      },
+      {
+        "inner_margin_ratio": 0.04,
+        "tp": 13,
+        "fp": 0,
+        "fn": 1,
+        "tn": 14,
+        "precision": 1.0,
+        "recall": 0.9286,
+        "f1": 0.963
+      }
+    ]
+  },
+  "option_c_eye_signal": {
+    "proposed_gated_checker": {
+      "n_cases": 24,
+      "n_positive": 12,
+      "n_negative": 12,
+      "tp": 11,
+      "fp": 2,
+      "fn": 1,
+      "tn": 10,
+      "precision": 0.8462,
+      "recall": 0.9167,
+      "f1": 0.88,
+      "runtime_ms": 2.308,
+      "fp_cases": [
+        {
+          "case_id": "EC-V08",
+          "category": "hard_negative",
+          "description": "Hard negative: naturally narrow open eye / squint (EAR=0.13)",
+          "rules": [
+            "X_EYE_EAR_STATE_CONFLICT"
+          ]
+        },
+        {
+          "case_id": "EC-V12",
+          "category": "hard_negative",
+          "description": "Hard negative: 12 rapid 7f blinks (17.5% proxy, 0 >=16f events)",
+          "rules": [
+            "X_EYE_PERCLOS_EVENT_MISMATCH"
+          ]
+        }
+      ],
+      "fn_cases": [
+        {
+          "case_id": "EC-D08",
+          "category": "hard_positive",
+          "description": "Hard positive: borderline EAR=0.18 mislabeled closed (in guard band)"
+        }
+      ]
+    },
+    "naive_ungated_baseline": {
+      "n_cases": 24,
+      "n_positive": 12,
+      "n_negative": 12,
+      "tp": 4,
+      "fp": 3,
+      "fn": 8,
+      "tn": 9,
+      "precision": 0.5714,
+      "recall": 0.3333,
+      "f1": 0.4211,
+      "runtime_ms": 0.864,
+      "fp_cases": [
+        {
+          "case_id": "EC-V05",
+          "category": "ear_occluded",
+          "description": "T18: occluded left eye (estimated wrong coord, ear=None -> skip)",
+          "rules": [
+            "NAIVE_EAR:left"
+          ]
+        },
+        {
+          "case_id": "EC-V08",
+          "category": "hard_negative",
+          "description": "Hard negative: naturally narrow open eye / squint (EAR=0.13)",
+          "rules": [
+            "NAIVE_EAR:left",
+            "NAIVE_EAR:right"
+          ]
+        },
+        {
+          "case_id": "EC-V12",
+          "category": "hard_negative",
+          "description": "Hard negative: 12 rapid 7f blinks (17.5% proxy, 0 >=16f events)",
+          "rules": [
+            "NAIVE_PERCLOS_MISMATCH"
+          ]
+        }
+      ],
+      "fn_cases": [
+        {
+          "case_id": "EC-D04",
+          "category": "ear_conflict",
+          "description": "Very wide open eye (EAR=0.42) mislabeled half"
+        },
+        {
+          "case_id": "EC-D05",
+          "category": "ear_conflict",
+          "description": "Fully closed eye (EAR=0.01) mislabeled half"
+        },
+        {
+          "case_id": "EC-D06",
+          "category": "ear_asymmetry",
+          "description": "Strong asymmetry (EAR_L=0.321 vs EAR_R=0.15) both labeled open"
+        },
+        {
+          "case_id": "EC-D07",
+          "category": "ear_invalid_denom",
+          "description": "T18: degenerate zero eye corner span (all 6 visible)"
+        },
+        {
+          "case_id": "EC-D08",
+          "category": "hard_positive",
+          "description": "Hard positive: borderline EAR=0.18 mislabeled closed (in guard band)"
+        },
+        {
+          "case_id": "EC-D09",
+          "category": "perclos_low_cov",
+          "description": "T19: low coverage 79.8% (383/480 < 80% -> insufficient)"
+        },
+        {
+          "case_id": "EC-D10",
+          "category": "perclos_low_cov",
+          "description": "T19: heavy sunglasses/unknown 40% coverage -> insufficient"
+        },
+        {
+          "case_id": "EC-D11",
+          "category": "perclos_low_cov",
+          "description": "T19: driver completely outside (0% coverage -> insufficient)"
+        }
+      ]
+    },
+    "ear_threshold_sweep": [
+      {
+        "open_min_ear": 0.1,
+        "closed_max_ear": 0.24,
+        "tp": 11,
+        "fp": 1,
+        "fn": 1,
+        "tn": 11,
+        "precision": 0.9167,
+        "recall": 0.9167,
+        "f1": 0.9167
+      },
+      {
+        "open_min_ear": 0.12,
+        "closed_max_ear": 0.22,
+        "tp": 11,
+        "fp": 1,
+        "fn": 1,
+        "tn": 11,
+        "precision": 0.9167,
+        "recall": 0.9167,
+        "f1": 0.9167
+      },
+      {
+        "open_min_ear": 0.14,
+        "closed_max_ear": 0.2,
+        "tp": 11,
+        "fp": 2,
+        "fn": 1,
+        "tn": 10,
+        "precision": 0.8462,
+        "recall": 0.9167,
+        "f1": 0.88
+      },
+      {
+        "open_min_ear": 0.16,
+        "closed_max_ear": 0.18,
+        "tp": 12,
+        "fp": 2,
+        "fn": 0,
+        "tn": 10,
+        "precision": 0.8571,
+        "recall": 1.0,
+        "f1": 0.9231
+      },
+      {
+        "open_min_ear": 0.17,
+        "closed_max_ear": 0.17,
+        "tp": 12,
+        "fp": 2,
+        "fn": 0,
+        "tn": 10,
+        "precision": 0.8571,
+        "recall": 1.0,
+        "f1": 0.9231
+      }
+    ]
+  },
+  "public_and_demo_cli_runs": {
+    "fixtures_clean": {
+      "option_a_geometry": {
+        "flags_total": 0,
+        "by_rule": {},
+        "by_severity": {
+          "blocker": 0,
+          "error": 0,
+          "review": 0
+        }
+      },
+      "option_c_eye_signal": {
+        "flags_total": 0,
+        "by_rule": {},
+        "by_severity": {
+          "blocker": 0,
+          "error": 0,
+          "review": 0
+        }
+      },
+      "eye_signal_diagnostics": {
+        "perclos_proxy_by_clip": {
+          "fx01": {
+            "total_frames": 120,
+            "valid_frames": 110,
+            "closed_frames": 24,
+            "coverage": 0.9167,
+            "perclos_proxy": 0.2182,
+            "status": "ok_proxy",
+            "duration_s": 4.0,
+            "is_short_window": true,
+            "note": "Short-window proxy (4.0s < 60s): do NOT interpret as standard 60 s PERCLOS / Euro NCAP drowsiness metric."
+          }
+        },
+        "ear_by_face": [
+          {
+            "clip_id": "fx01",
+            "source_frame": 20,
+            "image_name": "fx01_f00020.png",
+            "group_id": "1",
+            "ear_left": 0.3214,
+            "ear_left_reason": "ok",
+            "ear_right": 0.3214,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "fx01",
+            "source_frame": 70,
+            "image_name": "fx01_f00070.png",
+            "group_id": "1",
+            "ear_left": 0.3214,
+            "ear_left_reason": "ok",
+            "ear_right": 0.3214,
+            "ear_right_reason": "ok"
+          }
+        ]
+      }
+    },
+    "fixtures_corrupt": {
+      "option_a_geometry": {
+        "flags_total": 0,
+        "by_rule": {},
+        "by_severity": {
+          "blocker": 0,
+          "error": 0,
+          "review": 0
+        }
+      },
+      "option_c_eye_signal": {
+        "flags_total": 1,
+        "by_rule": {
+          "X_EYE_PERCLOS_EVENT_MISMATCH": 1
+        },
+        "by_severity": {
+          "blocker": 0,
+          "error": 0,
+          "review": 1
+        }
+      },
+      "eye_signal_diagnostics": {
+        "perclos_proxy_by_clip": {
+          "fx01": {
+            "total_frames": 120,
+            "valid_frames": 110,
+            "closed_frames": 27,
+            "coverage": 0.9167,
+            "perclos_proxy": 0.2455,
+            "status": "ok_proxy",
+            "duration_s": 4.0,
+            "is_short_window": true,
+            "note": "Short-window proxy (4.0s < 60s): do NOT interpret as standard 60 s PERCLOS / Euro NCAP drowsiness metric."
+          }
+        },
+        "ear_by_face": [
+          {
+            "clip_id": "fx01",
+            "source_frame": 20,
+            "image_name": "fx01_f00020.png",
+            "group_id": "1",
+            "ear_left": 0.3214,
+            "ear_left_reason": "ok",
+            "ear_right": null,
+            "ear_right_reason": "missing_point:p27"
+          },
+          {
+            "clip_id": "fx01",
+            "source_frame": 70,
+            "image_name": "fx01_f00070.png",
+            "group_id": "1",
+            "ear_left": 0.3214,
+            "ear_left_reason": "ok",
+            "ear_right": 0.3214,
+            "ear_right_reason": "ok"
+          }
+        ]
+      }
+    },
+    "demo_offline_before": {
+      "option_a_geometry": {
+        "flags_total": 0,
+        "by_rule": {},
+        "by_severity": {
+          "blocker": 0,
+          "error": 0,
+          "review": 0
+        }
+      },
+      "option_c_eye_signal": {
+        "flags_total": 1,
+        "by_rule": {
+          "X_EYE_PERCLOS_EVENT_MISMATCH": 1
+        },
+        "by_severity": {
+          "blocker": 0,
+          "error": 0,
+          "review": 1
+        }
+      },
+      "eye_signal_diagnostics": {
+        "perclos_proxy_by_clip": {
+          "demo-vid01": {
+            "total_frames": 480,
+            "valid_frames": 460,
+            "closed_frames": 109,
+            "coverage": 0.9583,
+            "perclos_proxy": 0.237,
+            "status": "ok_proxy",
+            "duration_s": 16.0,
+            "is_short_window": true,
+            "note": "Short-window proxy (16.0s < 60s): do NOT interpret as standard 60 s PERCLOS / Euro NCAP drowsiness metric."
+          }
+        },
+        "ear_by_face": [
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 101,
+            "image_name": "demo-vid01_f00101.png",
+            "group_id": "1",
+            "ear_left": 0.0,
+            "ear_left_reason": "ok",
+            "ear_right": 0.0,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 130,
+            "image_name": "demo-vid01_f00130.png",
+            "group_id": "1",
+            "ear_left": 0.4229,
+            "ear_left_reason": "ok",
+            "ear_right": 0.4229,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 200,
+            "image_name": "demo-vid01_f00200.png",
+            "group_id": "1",
+            "ear_left": 0.0,
+            "ear_left_reason": "ok",
+            "ear_right": 0.0,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 280,
+            "image_name": "demo-vid01_f00280.png",
+            "group_id": "1",
+            "ear_left": 0.3214,
+            "ear_left_reason": "ok",
+            "ear_right": 0.3214,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 30,
+            "image_name": "demo-vid01_f00030.png",
+            "group_id": "1",
+            "ear_left": 0.3214,
+            "ear_left_reason": "ok",
+            "ear_right": 0.3214,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 320,
+            "image_name": "demo-vid01_f00320.png",
+            "group_id": "1",
+            "ear_left": 0.279,
+            "ear_left_reason": "ok",
+            "ear_right": 0.279,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 370,
+            "image_name": "demo-vid01_f00370.png",
+            "group_id": "1",
+            "ear_left": 0.279,
+            "ear_left_reason": "ok",
+            "ear_right": 0.279,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 405,
+            "image_name": "demo-vid01_f00405.png",
+            "group_id": "1",
+            "ear_left": 0.3214,
+            "ear_left_reason": "ok",
+            "ear_right": 0.3214,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 435,
+            "image_name": "demo-vid01_f00435.png",
+            "group_id": "1",
+            "ear_left": 0.3214,
+            "ear_left_reason": "ok",
+            "ear_right": 0.3214,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 455,
+            "image_name": "demo-vid01_f00455.png",
+            "group_id": "1",
+            "ear_left": 0.3214,
+            "ear_left_reason": "ok",
+            "ear_right": null,
+            "ear_right_reason": "non_visible:p22=occluded"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 470,
+            "image_name": "demo-vid01_f00470.png",
+            "group_id": "1",
+            "ear_left": 0.0,
+            "ear_left_reason": "ok",
+            "ear_right": 0.0,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 75,
+            "image_name": "demo-vid01_f00075.png",
+            "group_id": "1",
+            "ear_left": 0.3214,
+            "ear_left_reason": "ok",
+            "ear_right": 0.3214,
+            "ear_right_reason": "ok"
+          }
+        ]
+      }
+    },
+    "demo_offline_after": {
+      "option_a_geometry": {
+        "flags_total": 0,
+        "by_rule": {},
+        "by_severity": {
+          "blocker": 0,
+          "error": 0,
+          "review": 0
+        }
+      },
+      "option_c_eye_signal": {
+        "flags_total": 0,
+        "by_rule": {},
+        "by_severity": {
+          "blocker": 0,
+          "error": 0,
+          "review": 0
+        }
+      },
+      "eye_signal_diagnostics": {
+        "perclos_proxy_by_clip": {
+          "demo-vid01": {
+            "total_frames": 480,
+            "valid_frames": 460,
+            "closed_frames": 109,
+            "coverage": 0.9583,
+            "perclos_proxy": 0.237,
+            "status": "ok_proxy",
+            "duration_s": 16.0,
+            "is_short_window": true,
+            "note": "Short-window proxy (16.0s < 60s): do NOT interpret as standard 60 s PERCLOS / Euro NCAP drowsiness metric."
+          }
+        },
+        "ear_by_face": [
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 101,
+            "image_name": "demo-vid01_f00101.png",
+            "group_id": "1",
+            "ear_left": 0.0,
+            "ear_left_reason": "ok",
+            "ear_right": 0.0,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 130,
+            "image_name": "demo-vid01_f00130.png",
+            "group_id": "1",
+            "ear_left": 0.4229,
+            "ear_left_reason": "ok",
+            "ear_right": 0.4229,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 200,
+            "image_name": "demo-vid01_f00200.png",
+            "group_id": "1",
+            "ear_left": 0.0,
+            "ear_left_reason": "ok",
+            "ear_right": 0.0,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 280,
+            "image_name": "demo-vid01_f00280.png",
+            "group_id": "1",
+            "ear_left": 0.3214,
+            "ear_left_reason": "ok",
+            "ear_right": 0.3214,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 30,
+            "image_name": "demo-vid01_f00030.png",
+            "group_id": "1",
+            "ear_left": 0.3214,
+            "ear_left_reason": "ok",
+            "ear_right": 0.3214,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 320,
+            "image_name": "demo-vid01_f00320.png",
+            "group_id": "1",
+            "ear_left": 0.279,
+            "ear_left_reason": "ok",
+            "ear_right": 0.279,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 370,
+            "image_name": "demo-vid01_f00370.png",
+            "group_id": "1",
+            "ear_left": 0.279,
+            "ear_left_reason": "ok",
+            "ear_right": 0.279,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 405,
+            "image_name": "demo-vid01_f00405.png",
+            "group_id": "1",
+            "ear_left": 0.3214,
+            "ear_left_reason": "ok",
+            "ear_right": 0.3214,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 435,
+            "image_name": "demo-vid01_f00435.png",
+            "group_id": "1",
+            "ear_left": 0.3214,
+            "ear_left_reason": "ok",
+            "ear_right": 0.3214,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 455,
+            "image_name": "demo-vid01_f00455.png",
+            "group_id": "1",
+            "ear_left": 0.3214,
+            "ear_left_reason": "ok",
+            "ear_right": null,
+            "ear_right_reason": "non_visible:p22=occluded"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 470,
+            "image_name": "demo-vid01_f00470.png",
+            "group_id": "1",
+            "ear_left": 0.0,
+            "ear_left_reason": "ok",
+            "ear_right": 0.0,
+            "ear_right_reason": "ok"
+          },
+          {
+            "clip_id": "demo-vid01",
+            "source_frame": 75,
+            "image_name": "demo-vid01_f00075.png",
+            "group_id": "1",
+            "ear_left": 0.3214,
+            "ear_left_reason": "ok",
+            "ear_right": 0.3214,
+            "ear_right_reason": "ok"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "note": "Automatic flags are review requests, not confirmed label errors. Confirmed errors require reviewer decisions.",
+  "meta": {
+    "rules": [
+      "X_EYE_EAR_ASYMMETRY",
+      "X_EYE_EAR_INVALID",
+      "X_EYE_EAR_STATE_CONFLICT",
+      "X_EYE_PERCLOS_EVENT_MISMATCH",
+      "X_EYE_PERCLOS_LOW_COVERAGE"
+    ],
+    "guideline_version": "dms-lab-v1.1",
+    "annotation_version": "54d19496d077,c9c9ed438173",
+    "by_modality": {
+      "synthetic_rgb": 1
+    },
+    "by_scenario": {
+      "blink": 1
+    },
+    "by_annotator": "n/a (set annotator_id in assignments.csv)"
+  },
+  "units_checked": {
+    "clips": 1,
+    "state_frames": 480,
+    "state_frames_visible": 470,
+    "state_frames_unknown_any": 0,
+    "events": 4,
+    "events_confirmed": 2,
+    "events_pending": 1,
+    "landmark_images": 12,
+    "landmark_faces": 12,
+    "landmark_points": 600
+  },
+  "flags_total": 1,
+  "by_severity": {
+    "blocker": 0,
+    "error": 0,
+    "review": 1
+  },
+  "by_rule": {
+    "X_EYE_PERCLOS_EVENT_MISMATCH": 1
+  },
+  "by_rule_severity": {
+    "X_EYE_PERCLOS_EVENT_MISMATCH": {
+      "review": 1
+    }
+  },
+  "by_clip": {
+    "demo-vid01": 1
+  },
+  "by_modality": {
+    "synthetic_rgb": 1
+  },
+  "by_scenario": {
+    "blink": 1
+  },
+  "confirmed_errors": 0,
+  "blockers": 0,
+  "accuracy": "not_evaluated"
+}
