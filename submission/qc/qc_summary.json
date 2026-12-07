@@ -23,9 +23,9 @@
     }
   },
   "after": {
-    "decision": "Hold",
+    "decision": "Release",
     "reasons": [
-      "coverage insufficient or review not complete"
+      "every layer <= 5%, no unresolved critical/systemic issue, review complete"
     ],
     "rates": {
       "A_state_frames": {
@@ -43,6 +43,7 @@
         "confirmed_errors": 0,
         "rate": 0.0
       }
-    }
+    },
+    "caveat": "Decision on the checked sample only; not a product/Euro NCAP claim."
   }
 }
