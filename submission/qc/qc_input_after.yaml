@@ -1,0 +1,29 @@
+# LƯỢT 2 (AFTER) — Số liệu thật từ submission/qc/after/summary.json
+# LƯU Ý: review_complete đang đặt false (Hold) trong lúc chờ Member C điền nốt
+# 6 dòng c1 trong review_log.csv và 18 dòng g01-c1/c1r trong qc_form.csv.
+# Ngay khi C hoàn tất sign-off và xác nhận 0 lỗi còn lại, đổi review_complete: true -> Release!
+layers:
+  - name: A_state_frames
+    sample_n: 1432          # 1440 frames - 8 frame outside (g01-c2 f118..125)
+    confirmed_errors: 0     # đã sửa sạch f140..147 (asymmetric) và f468..479 (partial_event)
+    critical_unresolved: 0
+    systemic: false
+  - name: A_landmark_points
+    sample_n: 600           # 12 ảnh x 50 điểm (đều group_id != 0, đủ face_uid)
+    confirmed_errors: 0     # 0 error; 5 cờ VISIBILITY_MIN là review hợp lệ (occluded có căn cứ ước lượng)
+    critical_unresolved: 0
+    systemic: false
+  - name: B_events
+    sample_n: 4             # 3 confirmed + 1 pending (g01-c1 f468..479) khớp after/summary.json
+    confirmed_errors: 0
+    critical_unresolved: 0
+    systemic: false
+
+permission_ok: true         # clips.csv đã xác minh license_id & permission_ref
+reference_ok: true          # đã đối chiếu overlap g01-c1-r2 (after vs overlap: 0 state diff, F1=1.0, NME=0.0079)
+guideline_ok: true          # dms-lab-v1.1
+coverage_ok: true           # 6/6 ZIP đầy đủ (0 not_exported)
+review_complete: false      # PENDING: chờ Member C ký duyệt 6 dòng c1 (review_log) & 18 dòng c1/c1r (qc_form)
+notes:
+  - "Post-fix QC after CVAT rework on g01-c1 (state+landmark) and g01-c2r (7 nose/face points refined)."
+  - "0 blocker, 0 error, 6 review flags (1 pending partial_event + 5 VISIBILITY_MIN). Set review_complete: true -> Release after Member C completes c1 review sign-off."

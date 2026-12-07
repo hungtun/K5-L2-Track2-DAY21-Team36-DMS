@@ -1,0 +1,26 @@
+# LƯỢT 1 (BEFORE) — Số liệu thật từ submission/qc/before/summary.json & review_log.csv
+# Mẫu số tách riêng 3 tầng (tuyệt đối KHÔNG cộng dồn).
+layers:
+  - name: A_state_frames
+    sample_n: 1432          # 1440 frames - 8 frame outside (g01-c2 f118..125)
+    confirmed_errors: 20    # g01-c1: 8f f140..147 (EYE_AGGREGATE_MISMATCH) + 12f f468..479 (EVENT_STATE_CONFLICT)
+    critical_unresolved: 0
+    systemic: false
+  - name: A_landmark_points
+    sample_n: 600           # 12 ảnh x 50 điểm
+    confirmed_errors: 200   # 4 ảnh g01-c1/g01-c1r bị BAD_GROUP (group_id=0, 4 x 50 = 200 điểm chưa gắn vào mặt)
+    critical_unresolved: 0
+    systemic: false
+  - name: B_events
+    sample_n: 3             # 3 event confirmed ở before (c1: 18..33, 278..293; c3: 282..311)
+    confirmed_errors: 1     # g01-c1: sót partial_event f468..479 (12f chạm biên clip, pending)
+    critical_unresolved: 0
+    systemic: false
+
+permission_ok: true         # clips.csv đã xác minh license_id & permission_ref
+reference_ok: true          # đã có bản độc lập overlap g01-c1-r2 để phân xử
+guideline_ok: true          # dms-lab-v1.1
+coverage_ok: true           # 6/6 ZIP đầy đủ (0 not_exported)
+review_complete: false      # lượt before: trước khi sửa lỗi trên CVAT
+notes:
+  - "First-pass QC (before CVAT rework). 3 VISIBILITY_MIN review flags (g01-c2r x2, g01-c3 f170) are valid occluded annotations (false_positive), not counted as errors."

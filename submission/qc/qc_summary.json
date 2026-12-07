@@ -1,0 +1,48 @@
+{
+  "before": {
+    "decision": "Rework (batch)",
+    "reasons": [
+      "error rate > 10% in layer(s) ['A_landmark_points', 'B_events']"
+    ],
+    "rates": {
+      "A_state_frames": {
+        "n": 1432,
+        "confirmed_errors": 20,
+        "rate": 0.013966480446927373
+      },
+      "A_landmark_points": {
+        "n": 600,
+        "confirmed_errors": 200,
+        "rate": 0.3333333333333333
+      },
+      "B_events": {
+        "n": 3,
+        "confirmed_errors": 1,
+        "rate": 0.3333333333333333
+      }
+    }
+  },
+  "after": {
+    "decision": "Hold",
+    "reasons": [
+      "coverage insufficient or review not complete"
+    ],
+    "rates": {
+      "A_state_frames": {
+        "n": 1432,
+        "confirmed_errors": 0,
+        "rate": 0.0
+      },
+      "A_landmark_points": {
+        "n": 600,
+        "confirmed_errors": 0,
+        "rate": 0.0
+      },
+      "B_events": {
+        "n": 4,
+        "confirmed_errors": 0,
+        "rate": 0.0
+      }
+    }
+  }
+}
