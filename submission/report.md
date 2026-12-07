@@ -22,7 +22,7 @@ Bài làm gồm pipeline gán nhãn → QC → quyết định xuất xưởng t
 | Chỉ số | Before | After |
 |---|---|---|
 | Tổng flag (blocker/error/review) | 9 (0/6/3) | 6 (0/0/6) |
-| Lỗi đã xác nhận theo tầng | — | 0 ở cả 3 tầng |
+| Lỗi đã xác nhận theo tầng | 20 frame / 200 điểm / 1 event | 0 / 0 / 0 |
 | Tỉ lệ lỗi `A_state_frames` | 20/1432 = **1,4%** | 0/1432 = 0% |
 | Tỉ lệ lỗi `A_landmark_points` | 200/600 = **33,3%** | 0/600 = 0% |
 | Tỉ lệ lỗi `B_events` | 1/3 = **33,3%** | 0/4 = 0% |
@@ -47,15 +47,12 @@ Nguồn: `qc/agreement.json` (`compare --intersect`, ref = bản after đã phâ
 - **Landmarks:** 150/150 điểm trong dung sai (`visible` ≤5 px), `point_error_rate = 0`,
   **NME = 0,0079**, 0 lỗi status (`visible→visible` 150/150).
 
-**Phân xử bất đồng A ↔ D (C chủ trì, E đối chiếu guideline):** đa số frame hai người gán
-giống hệt; các ca khác biệt tập trung ở 2 đoạn `g01-c1` và được phân xử **theo nhãn D**:
+**Trước khi sửa (`before` vs `overlap`):** 20/480 frame bất đồng (`frame_error_rate = 4,17%`, `eye` κ = `0,947`, `eyes_closed_event` κ = `0,742`), events F1 = `1,0`, landmarks NME = `0,0079` (0/150 lỗi).
 
-1. **f140–147 — mắt bất đối xứng:** A gán `eye=closed` trong khi `eye_left=closed`,
-   `eye_right=open`. Theo ma trận tổng hợp §4.1, C/D thống nhất `eye=unknown` +
-   `review_reason=asymmetric` + `can_review=true` (không đoán trạng thái gộp).
-2. **f468–479 — sự kiện chạm biên clip:** đoạn `eye=closed` 12 frame bị cắt ở frame cuối
-   (`partial_end`). Thống nhất `eyes_closed_event=true` + `review_reason=partial_event`,
-   trạng thái `pending` — tool không tính là positive vì chưa đủ ngưỡng 16 frame.
+**Phân xử bất đồng A ↔ D (E đối chiếu trung lập theo §3, vì E không gán `c1`):** hai đoạn khác biệt trên `g01-c1` được chốt **theo nhãn D** và A đã sửa trên CVAT:
+
+1. **f140–147 — mắt bất đối xứng:** A gán `eye=closed` trong khi `eye_left=closed`, `eye_right=open`. Theo ma trận §4.1, thống nhất `eye=unknown`, `eyes_closed_event=unknown`, `review_reason=asymmetric`, `can_review=true`.
+2. **f468–479 — sự kiện chạm biên clip:** đoạn `eye=closed` 12 frame bị cắt ở frame cuối. Thống nhất `eyes_closed_event=true`, `review_reason=partial_event`, `can_review=true` — trạng thái `pending`, không tính là positive vì dưới 16 frame.
 
 ## 4. Các ca khó (hard cases)
 
@@ -66,9 +63,9 @@ giống hệt; các ca khác biệt tập trung ở 2 đoạn `g01-c1` và đư�
 - **Quên group/metadata landmark** (before): 4 ảnh thiếu `group_id` và `face_uid` →
   lỗi `BAD_GROUP` ở cả ảnh tổng hợp lẫn ảnh LaPa; sửa bằng cách gom 1 face + 7 skeleton
   vào cùng group mỗi ảnh.
-- **Ảnh thật LaPa bị che:** `c2r` (kính râm → `visibility_reason=sunglasses`), `c1r`
-  (quay nghiêng → `pose`), `c3` frame 170 (tay che → `hand`) — giữ `occluded` + tọa độ ước
-  lượng thay vì `outside` khi còn căn cứ đối xứng.
+- **Bẫy ngưỡng thời lượng:** `g01-c1` `yawn` f331–359 đúng 29 frame và `g01-c2` `phone` f267–295 đúng 29 frame (`< 30f` → `false`); `g01-c3` `closed` f15–29 đúng 15 frame (`< 16f` → `false`); `g01-c3` `yawn` f282–311 đúng 30 frame (`≥ 30f` → `true`, tắt ở f312).
+- **Che khuất, blur và hướng nhìn:** `g01-c2` tách rõ `phone` ở góc hình nhưng `gaze=road` (f20–30), cúi đầu `gaze=other` (f55–79), `mirror` (f162–180) vs `side` (f211–228), `outside` (f118–125). `g01-c3` giữ `occluded`/`unknown` kèm `review_reason` cho khẩu trang (f70–99, f349–381), blur nặng (f127–135), tay che mắt (f164–177) và kính râm (f217–246).
+- **Ảnh thật LaPa bị che:** `c2r` (kính râm → `sunglasses`), `c1r` (quay nghiêng → `pose`, gọng kính → `glasses`), `c3` f170 (tay che → `hand`) giữ `occluded` và tọa độ ước lượng thay vì `outside` khi còn căn cứ đối xứng. `c3r` há miệng rộng, tách rõ `moingoai` và `moitrong`.
 
 ## 5. Hạn chế
 
@@ -81,15 +78,15 @@ giống hệt; các ca khác biệt tập trung ở 2 đoạn `g01-c1` và đư�
 - **`check` chỉ đo tính nhất quán, không đo accuracy** so với gold; IAA 2 người chỉ đo độ
   nhất quán — cả hai có thể cùng thiên lệch.
 - Schema `dms-lab-v1.1` vẫn là đề xuất chờ duyệt chính thức.
-- Minh bạch: nhóm có dùng coding agent hỗ trợ viết script tiện ích; mọi kết quả định lượng
-  đều được tái lập bằng `dms_lab` CLI và kiểm chứng trên CVAT.
+- Minh bạch công cụ: nhóm dùng coding agent hỗ trợ viết script kiểm sạch ZIP/submission và 2 checker Bonus; clip `g01-c3` dùng OpenCV/MediaPipe chạy offline cục bộ để gợi ý khởi đầu, không gửi ảnh ra ngoài. Mọi nhãn, kết quả định lượng và quyết định QC đều được tái lập qua `dms_lab` CLI và thành viên tự kiểm duyệt trên CVAT.
 
-## 6. Kết luận
+## 6. Bonus chỉ đọc (`submission/bonus/`)
 
-Nhóm đã hoàn thành trọn pipeline DMS: gán nhãn độc lập 2 replica cho `c1` cho thấy
-annotator hiểu guideline giống nhau (IAA 100% trên states/events/landmarks sau phân xử),
-vòng QC trước/sau loại bỏ toàn bộ lỗi đã xác nhận (221 → 0) và đưa quyết định **Release**
-có cơ sở định lượng theo từng tầng. Các ca khó nhất (mắt bất đối xứng, sự kiện biên clip,
-ảnh bị che) đều được xử lý bằng `unknown`/`pending` + `review_reason` thay vì đoán mò —
-đúng tinh thần Data-Centric AI: chất lượng nhãn đến từ quy trình kiểm soát, không từ
-độ chính xác của một cá nhân.
+Chi tiết tài liệu tham khảo, công thức, sweep và phân tích FP/FN xem `bonus/README.md`:
+
+- **Hướng A — Geometry (`geometry_checker.py`):** 3 luật `X_GEOM_*` chuẩn hóa theo `S = ||p14 − p26||`, bất biến co giãn/xoay/tịnh tiến, không báo nhầm mắt nhắm và môi khép. Benchmark 28 ca đạt `P=0,929 · R=0,929 · F1=0,929` so với baseline `P=0,538 · F1=0,700`. Trên `day21-g01` `after` phát hiện 2 FP thực tế do rung tay sub-pixel `0,08 px` ở mắt nhắm `c1` f00024 và f00292.
+- **Hướng C — Eye signal (`eye_signal_checker.py`):** 5 luật `X_EYE_*` tính EAR 6 điểm đúng `skeleton50.yaml` và PERCLOS proxy có cổng `coverage ≥ 80%`. Benchmark 24 ca đạt `P=0,846 · R=0,917 · F1=0,880` so với baseline `P=0,571 · R=0,333 · F1=0,421`. Bắt trúng lỗi cắt event trên `fixtures/public/corrupt` và `demo/offline/exports/before`. Trên `day21-g01` `after` đạt `0` flag; PERCLOS proxy 16 s (không diễn giải như 60 s): `c1 = 9,96%`, `c2 = 0,85%`, `c3 = 3,51%`.
+
+## 7. Kết luận
+
+Nhóm đã hoàn thành trọn pipeline DMS: gán độc lập 2 replica cho `c1`, vòng QC trước/sau đưa lỗi xác nhận ở cả 3 tầng riêng biệt về `0` (từ `20` frame / `200` điểm / `1` event, không cộng gộp mẫu số) và chốt quyết định **Release** trên mẫu đã kiểm. Các ca khó được xử lý bằng `unknown`/`pending` kèm `review_reason` thay vì đoán mò.
