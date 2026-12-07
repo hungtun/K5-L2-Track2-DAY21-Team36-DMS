@@ -41,7 +41,7 @@ Nguồn: `qc/agreement.json` (`compare --intersect`, ref = bản after đã phâ
 
 - **States:** 480/480 frame khớp trên mọi trường (`eye_left/right/eye`, `mouth`, `head`,
   `gaze`, `yawn_event`, `eyes_closed_event`, `phone_event`) — `frame_error_rate = 0`,
-  `cohen_kappa = 1.0` ở mọi trường có >1 lớp.
+  hệ số Cohen's κ = 1,0 ở mọi trường có hơn một lớp.
 - **Events:** `eyes_closed` TP=2, FP=0, FN=0, **F1 = 1.0**, `boundary_violations = 0`;
   1 sự kiện biên clip ở cả hai bản đều ở trạng thái `pending` nên bị loại khỏi so sánh.
 - **Landmarks:** 150/150 điểm trong dung sai (`visible` ≤5 px), `point_error_rate = 0`,
